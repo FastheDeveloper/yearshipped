@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "yearshipped": { "type": "stdio", "command": "npx", "args": ["-y", "yearshipped@0.1.1", "mcp"] }
+  }
+}

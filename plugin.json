@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yearshipped",
+  "version": "0.1.1",
+  "description": "Turn a year of local git history into a shareable story. Private work counts, and names stay blacked out until you approve them.",
+  "license": "MIT",
+  "keywords": ["git", "year-in-review", "mcp"]
+}

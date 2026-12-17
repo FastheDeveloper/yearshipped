@@ -1,0 +1,32 @@
+name: Something isn't working
+description: A wrong count, an error, or a problem on the website
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please remove project names, emails and story links you don't want others to see.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Website, Command, AI app]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      placeholder: The command you ran, or what you tapped
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      placeholder: yearshipped 0.1.1, Node 22, macOS. Or iPhone 15, Safari

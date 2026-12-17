@@ -1,0 +1,2 @@
+// The sample story on the home page.
+export const EXAMPLE = { v: 1, src: "git", n: "Farouq Seriki", h: "FastheDeveloper", y: 2026, c: 2012, r: 63, d: 241, o: 350, nt: 168, s: 13, m: 3, f: ["2026-01-02", "14:34"], b: ["2026-12-14", 65], l: ["TypeScript", "JavaScript", "Python", "SQL", "Swift"], p: [{ n: "RecDek", c: 590, d: 143, k: "" }, { n: "LegacyVault", c: 370, d: 31, k: "All since October" }, { n: "", c: 343, d: 50, k: "a fintech" }, { n: "", c: 263, d: 38, k: "a property app" }, { n: "3kle", c: 192, d: 21, k: "Banking, live on the App Store" }] };

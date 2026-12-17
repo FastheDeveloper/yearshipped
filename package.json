@@ -1,0 +1,47 @@
+{
+  "name": "yearshipped",
+  "version": "0.1.1",
+  "description": "Your year in commits, as a story. Reads git history on your machine, so private work counts, and blacks out the names you can't share.",
+  "type": "module",
+  "bin": {
+    "yearshipped": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "web",
+    "skills",
+    "plugin.json",
+    "mcp.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild src/cli.js --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.js --banner:js='#!/usr/bin/env node\nimport { createRequire as __cr } from \"node:module\"; const require = __cr(import.meta.url);'",
+    "site": "node scripts/set-site.mjs",
+    "test": "npm run build --silent && node --test test/all.test.js test/security.test.js test/sound.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "git",
+    "year-in-review",
+    "cli",
+    "mcp",
+    "mcp-server",
+    "agent-plugin"
+  ],
+  "license": "MIT",
+  "homepage": "https://yearshipped.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FastheDeveloper/yearshipped.git"
+  },
+  "bugs": "https://github.com/FastheDeveloper/yearshipped/issues",
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://avatars.githubusercontent.com; connect-src https://api.github.com https://github-contributions-api.jogruber.de; base-uri 'none'; form-action 'none'">
+<title>Yearshipped</title>
+<meta name="description" content="Your year in commits, as a story. Type a GitHub username, or run one command so private work counts too.">
+<meta property="og:title" content="Your year in commits, as a story">
+<meta property="og:description" content="Type a GitHub username, or run one command so private work counts too.">
+<meta property="og:url" content="https://yearshipped.netlify.app/">
+<meta property="og:image" content="https://yearshipped.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#19191b">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <section class="hero">
+    <canvas id="hero" width="256" height="144" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <h1>Your year in commits, as a story</h1>
+      <form id="find" autocomplete="off">
+        <label for="user">GitHub username</label>
+        <div class="row"><input id="user" name="user" maxlength="39" spellcheck="false" autocapitalize="none" placeholder="FastheDeveloper" required><button type="submit" class="pill">Play my year</button></div>
+        <p id="note" role="status">No sign-in. It uses your public profile.</p>
+      </form>
+      <button type="button" id="demo" class="plain">Watch Farouq’s 2026 first</button>
+    </div>
+    <button type="button" id="peek" aria-label="Watch Farouq’s 2026"><canvas width="90" height="160" aria-hidden="true"></canvas><span>Okay, that’s the year</span><b>2,012</b><strong>commits</strong><i>Play Farouq’s 2026</i></button>
+  </section>
+  <section class="more" id="stronger">
+    <div>
+      <h2>Make it stronger with one command</h2>
+      <p>GitHub shows how much you did. Your own computer also knows what you worked on and when. This reads your git history there, so private work counts too.</p>
+      <div class="cmd"><code id="cmd">npx yearshipped ~/Projects</code><button type="button" data-copy="cmd">Copy</button></div>
+      <p class="fine">Point it at the folder that holds your projects. Needs Node 20 or newer.</p>
+    </div>
+    <table>
+      <caption>What each one can show</caption>
+      <thead><tr><th scope="col">In your story</th><th scope="col">Username</th><th scope="col">Command</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Total and active days</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Busiest day and streak</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Top five projects</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">After-midnight commits</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Public GitHub commits you don’t have locally</th><td>Yes</td><td>If you ask</td></tr>
+        <tr><th scope="row">Work that isn’t on GitHub</th><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="more two">
+    <div>
+      <h2>Or ask your AI app to make it</h2>
+      <p>Add this to Claude, Cursor, Codex or any app that takes MCP servers. Then say “make my year in commits”.</p>
+      <div class="cmd"><pre id="mcp">{
+  "mcpServers": {
+    "yearshipped": {
+      "command": "npx",
+      "args": ["-y", "yearshipped@0.1.1", "mcp"]
+    }
+  }
+}</pre><button type="button" data-copy="mcp">Copy</button></div>
+      <p class="fine">Your AI app will see your project names. They stay blacked out in the story until you approve them.</p>
+    </div>
+    <div>
+      <h2>Can’t name the client? Black it out</h2>
+      <p class="redact"><span>#3</span><i role="img" aria-label="Name withheld"></i></p>
+      <p>The command hides every project name until you say it’s public. You can add a hint, like “a fintech”.</p>
+      <p>Your code stays on your computer. Only the totals go into your link, and anyone you send it to can see them.</p>
+    </div>
+  </section>
+  <footer><p>Username lookups ask GitHub and a public contributions service. Numbers are self-reported. Not connected to GitHub or Spotify.</p></footer>
+</main>
+<div id="player" hidden role="dialog" aria-modal="true" aria-label="Year story">
+  <div class="stage"><canvas class="bg" width="144" height="256" aria-hidden="true"></canvas><div class="scene"></div><div class="bars" aria-hidden="true"></div><button type="button" class="snd" aria-pressed="false">Sound</button><button type="button" class="x" aria-label="Close story">×</button><span class="live" aria-live="off"></span></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
