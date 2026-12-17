@@ -1,7 +1,7 @@
 import { paint } from "./contours.js";
 import { check, decode, encode, fromGitHub, USER } from "./data.js";
 import { EXAMPLE } from "./example.js";
-import { warmUp } from "./sound.js";
+import { isOn, warmUp } from "./sound.js";
 import { cardImage, play } from "./story.js";
 
 const $ = (id) => document.getElementById(id);
@@ -48,6 +48,25 @@ function start(s) {
   player.querySelector(".x").focus({ preventScroll: true });
 }
 
+// Farouq's year is a video. A copy of this site without the file plays the sample story instead.
+function watch() {
+  current?.stop(); const opener = back = document.activeElement; player.hidden = false; home.inert = true; document.body.classList.add("playing"); player.classList.add("film");
+  const snd = player.querySelector(".snd"), x = player.querySelector(".x"), v = document.createElement("video"), end = document.createElement("div");
+  const label = () => { snd.textContent = v.muted ? "Sound off" : "Sound on"; snd.setAttribute("aria-pressed", String(!v.muted)); };
+  const go = () => { v.play().catch(() => { /* blocked until a tap, or the file is missing and onerror takes over */ }); }, flip = () => { if (v.paused) go(); else v.pause(); };
+  const mute = () => { v.muted = !v.muted; label(); }, shut = () => close();
+  const key = (e) => { if (e.key === "Escape") close(); else if (e.key === " " && !e.target.closest?.("button")) { e.preventDefault(); flip(); } };
+  const add = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn; end.append(b); };
+  add("Make yours", "pill", () => close("find")); add("Replay", "ghost", go);
+  end.className = "film-end"; end.hidden = true;
+  v.playsInline = true; v.muted = !isOn(); v.setAttribute("aria-label", "Farouq’s 2026 in commits, a one-minute video"); v.src = "farouq-2026.mp4";
+  v.onclick = flip; v.onplay = () => { end.hidden = true; }; v.onended = () => { end.hidden = false; };
+  function stop() { v.onerror = null; v.pause(); v.removeAttribute("src"); v.load(); v.remove(); end.remove(); player.classList.remove("film"); snd.removeEventListener("click", mute); x.removeEventListener("click", shut); removeEventListener("keydown", key); }
+  v.onerror = () => { start(check(EXAMPLE)); back = opener; };
+  snd.addEventListener("click", mute); x.addEventListener("click", shut); addEventListener("keydown", key);
+  player.querySelector(".stage").prepend(v, end); current = { stop }; label(); go(); x.focus({ preventScroll: true });
+}
+
 const say = (t, bad) => { note.textContent = t; note.classList.toggle("bad", !!bad); };
 form.onsubmit = async (e) => {
   e.preventDefault();
@@ -61,7 +80,7 @@ form.onsubmit = async (e) => {
     say("No sign-in. It uses your public profile."); start(s);
   } catch (err) { say(err.message, true); } finally { btn.disabled = false; }
 };
-$("demo").onclick = peek.onclick = () => start(check(EXAMPLE));
+$("demo").onclick = peek.onclick = watch;
 
 const fromHash = () => {
   if (!location.hash.startsWith("#s=")) return;

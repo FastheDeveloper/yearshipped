@@ -30,7 +30,7 @@ Each folder directly inside the one you point at counts as one project, even if 
 ```json
 {
   "mcpServers": {
-    "yearshipped": { "command": "npx", "args": ["-y", "yearshipped@0.1.1", "mcp"] }
+    "yearshipped": { "command": "npx", "args": ["-y", "yearshipped@0.1.2", "mcp"] }
   }
 }
 ```
@@ -71,7 +71,7 @@ npm run build && node dist/cli.js ~/Projects
 
 ## Help out
 
-Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), or pick a [good first issue](https://github.com/FastheDeveloper/yearshipped/labels/good%20first%20issue). Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
+Bug reports, ideas and pull requests are welcome. [Open an issue](https://github.com/FastheDeveloper/yearshipped/issues/new/choose) to tell us what's wrong or missing, and read [CONTRIBUTING.md](CONTRIBUTING.md) before you change the code. Found a security problem? Please report it privately: see [SECURITY.md](SECURITY.md).
 
 If you like your story, a star helps other people find this.
 

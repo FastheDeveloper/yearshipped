@@ -1,6 +1,6 @@
 {
   "name": "yearshipped",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Your year in commits, as a story. Reads git history on your machine, so private work counts, and blacks out the names you can't share.",
   "type": "module",
   "bin": {
@@ -9,6 +9,7 @@
   "files": [
     "dist",
     "web",
+    "!web/farouq-2026.mp4",
     "skills",
     "plugin.json",
     "mcp.json"
